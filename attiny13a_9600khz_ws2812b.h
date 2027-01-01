@@ -21,9 +21,8 @@ void write(uint8_t data) {
         "LSL %[DATA]            \n\t"   // Сдвигаем данные влево
         "DEC r19                 \n\t"   // Декремент счетчика циклов
         "BRNE _LOOP_START_%=    \n\t"   // Переход в начало цикла
-        :
-        :[DATA]"r"(data),
-        [PORT]"I"(_SFR_IO_ADDR(PORTB)),
+        : [DATA] "+r" (data)
+        : [PORT]"I"(_SFR_IO_ADDR(PORTB)),
         [PIN]"I"(PIN)
         :"r19","r20"
     );

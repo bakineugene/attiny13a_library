@@ -1,4 +1,4 @@
-#define PCINT0_CLEANUP() GIFR |= (1 << PCIF)
+#define PCINT0_CLEANUP() GIFR = (1 << PCIF)
 #define PCINT0_ENABLE() GIMSK |= (1 << PCIE)
 #define PCINT0_DISABLE() GIMSK &= ~(1 << PCIE)
 #define PCINT0_ENABLE_PIN(pin) PCMSK |= (1 << pin)
@@ -11,7 +11,7 @@
 #define PINB_IS_HIGH(pin) (PINB & (1 << pin))
 
 #define WDT_DISABLE() WDTCR = 0x0
-#define WDT_PREPARE_CHANGE() WDTCR = (1 << WDCE)
+#define WDT_PREPARE_CHANGE() WDTCR = (1 << WDCE) | (1 << WDE)
 #define WDT_ENABLE_INTERRUPT_16() WDTCR =  (1 << WDTIE)
 #define WDT_ENABLE_INTERRUPT_32() WDTCR =  (1 << WDTIE) | (1 << WDP0)
 #define WDT_ENABLE_INTERRUPT_64() WDTCR =  (1 << WDTIE) | (1 << WDP1)
