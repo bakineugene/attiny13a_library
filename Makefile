@@ -1,6 +1,6 @@
-build: main.c
+build: main.c Makefile $(wildcard lib/*.h)
 	mkdir -p build
-	avr-g++ -I. -Imicro_led/src/ main.c -o ./build/main.elf -mmcu=attiny13a -DF_CPU=9600000UL -Og
+	avr-g++ -I. $(addprefix -I,$(wildcard micro_led/src)) main.c -o ./build/main.elf -mmcu=attiny13a -DF_CPU=9600000UL -Og
 	avr-objcopy -O ihex -R .eeprom ./build/main.elf ./build/main.hex
 	avr-objcopy -O ihex -j .eeprom --set-section-flags=.eeprom=alloc,load --no-change-warnings --change-section-lma .eeprom=0 ./build/main.elf ./build/main.eep
 
